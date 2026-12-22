@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.uv-cache/
+.venv/
+.env
+*.log
+study-session*.json
