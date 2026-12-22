@@ -1,28 +1,53 @@
-# رفيق الدراسة — تطبيق محلي مستقل
+# Study Companion — Standalone Local Study Assistant
 
-واجهة عربية من اليمين إلى اليسار للدراسة من PDF أو تسجيل صوتي/مرئي أو رابط مدعوم بواسطة yt-dlp.
+A standalone study assistant with a right-to-left interface, English interface headings, and Arabic or English study content. It processes text-based PDFs, audio and video recordings, and URLs supported by yt-dlp.
 
-## تشغيل Windows
+## Running on Windows
 
-1. ثبّت Python عبر [uv](https://docs.astral.sh/uv/getting-started/installation/) وثبّت [Ollama](https://ollama.com/download/windows).
-2. افتح PowerShell ونفّذ `ollama pull qwen2.5:3b` مرة واحدة. إن كان النموذج مثبتا بالفعل يكفي تشغيل Ollama.
-3. افتح `Start.cmd` في مجلد التطبيق. سيفتح المتصفح على http://127.0.0.1:8797.
-4. اترك نافذة التشغيل مفتوحة أثناء الدراسة. أغلقها لإيقاف الخادم.
+1. Install Python through [uv](https://docs.astral.sh/uv/getting-started/installation/) and install [Ollama](https://ollama.com/download/windows).
+2. Open PowerShell and run `ollama pull qwen2.5:3b` once. If the model is already installed, simply start Ollama.
+3. Open `Start.cmd` in the application folder. The browser opens at [http://127.0.0.1:8797](http://127.0.0.1:8797).
+4. Keep the launch window open while studying and close it to stop the server.
 
-التشغيل الأول يحتاج الإنترنت لتنزيل التبعيات ونموذج Whisper الصغير متعدد اللغات إذا استخدمت تسجيلات الصوت أو الميكروفون. يمكن استخدام PDF المحلي والملفات الصوتية دون الإنترنت بعد تجهيز النماذج والتبعيات. الروابط تحتاج اتصالا بالموقع المضيف.
+The first launch requires an internet connection to download dependencies and, for audio recordings or microphone use, the small multilingual Whisper model. Once models and dependencies have been installed, local PDFs and media files can be processed offline. URL processing requires access to the hosting website.
 
-## طريقة الاستخدام
+For YouTube links, install a recent version of [Node.js](https://nodejs.org/) (such as version 24) or [Deno](https://deno.com/) to solve JavaScript challenges, then restart the app. yt-dlp uses its EJS package, installed with the dependencies, and can download official components when required.
 
-- اختر مصدرًا واحدًا. يدعم PDF النصي وصفحات المصدر، أو صيغ الصوت والفيديو الشائعة والتوقيتات بعد التفريغ.
-- يتولد لكل جزء نقطة ملخص وسؤال وإجابة، مع اقتباس حرفي مستقل للنقطة والسؤال. يعرض كل عنصر توقيت Whisper الحقيقي أو رقم الصفحة ورقم الفقرة إذا أمكن تمييز حدود الفقرات من PDF. تنقّل من قائمة الأقسام.
-- اضغط «مش عاجبتني» تحت الفقرة أو السؤال، واكتب سببًا اختياريا أو سجله بالميكروفون. راجع التفريغ ثم اضغط التأكيد. تتغير صياغة العنصر المحدد فقط؛ تبقى إجابة السؤال ودليله الأصليان وبقية القسم.
-- إظهار الإجابة والنص الأصلي متاحان عند الحاجة. إن فشل قسم في التوليد، حدده وأعد المحاولة.
-- اختياريًا شغّل الكاميرا خلال الدراسة. عند تكرار نمط مرئي محدد قد يظهر اقتراح مراجعة، ويمكن تجاهله أو فتح نموذج إعادة الصياغة. الكاميرا لا تحدد المشاعر الحقيقية أو هوية الأشخاص.
-- يمكن حفظ نسخة JSON محلية من جلسة الدراسة. جلسة المراجعة المنشأة في ذاكرة الصفحة، وينبغي حفظها قبل إغلاقها أو بدء جلسة جديدة. إذا حدّثت الصفحة أثناء استخراج المصدر، تحاول الواجهة استئناف متابعة مهمة الاستخراج الحالية دون تنزيل جديد. لا يتضمن الإصدار الحالي استيراد جلسة JSON.
+## Study workflow
 
-## الإعدادات واستبدال نموذج التوليد
+- Select one source. The app supports text-based PDFs with page references, common audio and video formats with timestamps after transcription, and supported media URLs.
+- Each section produces a summary point, review question, and answer with separate source evidence. The reference displays actual Whisper timestamps or the PDF page and paragraph number when paragraph boundaries can be identified. Navigate between sections using the sidebar.
+- Use the feedback button beneath a summary or question to request a rewrite. Add an optional reason in writing or record it using your microphone. Review the transcription, then confirm. The selected item is rephrased independently, preserving the original question answer, evidence, and other section content.
+- Reveal the answer and original text when needed. Retry an individual section if generation fails.
+- Optionally enable the camera during study. A repeated visible expression may prompt the user to review an item, with options to dismiss the suggestion or open the rewrite form. A live description of the visually estimated expression, such as a smile, frown, or neutral expression, appears below the camera preview. It also reports when the face is unclear or when multiple faces appear. Camera processing is limited to observable facial expressions and takes place locally in the browser without facial identity matching.
+- Export the study session as a local JSON file. Generated study sessions are held in page memory, so save them before closing the page or starting a new session. Refreshing during source extraction attempts to resume monitoring the existing extraction job without downloading again. JSON session import is currently unavailable.
 
-يمكن تعيين المتغيرات قبل تشغيل التطبيق من PowerShell:
+## Interactive review and appearance
+
+- Dark mode is enabled by default. Switch between Light mode and Dark mode using the theme button. The preference is stored locally in the browser.
+- Interface headings are in English. Section titles, summaries, questions, and answers use Arabic or English depending on the source language.
+- Each question offers **Text Answer** and **Multiple Choice** modes. Exact textual answers are scored immediately. Other text answers are sent to Ollama for an estimated score from 0 to 100. The result displays the original evidence and model answer with concise feedback.
+- Multiple-choice options are generated on demand once per question, with answers scored directly in the browser. Text-answer practice works without generating multiple-choice options.
+
+## Processing progress and cancellation
+
+- The interface shows the audio download stage, the transcribed portion and its duration, or PDF page extraction, followed by section generation progress.
+- The Cancel Processing button stops the isolated media extraction worker and removes its temporary job directory. During section generation, cancellation stops the current section worker and prevents requests for subsequent sections. Ollama itself remains available on the machine.
+- Only one extraction job can run at a time. Attempting to process the same YouTube video using a different URL format returns the existing active job identifier.
+- If paragraph boundaries cannot be identified reliably in a PDF, the application displays the actual page number. Media timestamps are derived from real transcription segments.
+- Generation uses bounded responses and Ollama streaming. If the model becomes unavailable or exceeds its response deadline, the application stops processing further sections. The remaining-time estimate is based on sections with successfully generated questions.
+
+## Handling irregular extracted text
+
+- The app preserves verbatim source evidence even when the model's quotation contains formatting variations.
+- When a quotation cannot be matched exactly, the application uses the referenced original source passage or actual section range and labels it as a broader reference.
+- If the model cannot produce a valid question and answer, the summary remains available and the user can regenerate the question alone.
+- Pages with insufficient extracted text display an original excerpt and a clear message. PDF processing extracts embedded text, with scanned images requiring a separate OCR step.
+- Retry remaining sections in one batch while preserving previously generated sections.
+
+## Configuration and model replacement
+
+Set environment variables before launching the application from PowerShell:
 
 ```powershell
 $env:STUDY_CHAT_MODEL = "qwen2.5:3b"
@@ -32,43 +57,27 @@ $env:STUDY_PORT = "8797"
 .\Start.cmd
 ```
 
-اختيار نموذج Ollama المثبت متاح من الواجهة. عند استخدام عنوان مختلف، شغّل خادم Ollama المطلوب مسبقا. مسار التوليد منفصل في `provider.py`، من خلال واجهتين `models()` و`complete(messages, schema, model)`. لإضافة مزود مستقبلي نفّذ هاتين الواجهتين وأعد كائنا منه في `get_provider()`. يجب أن يرجع `complete` كائن JSON مطابقا للمخطط. ملف `app.py` مسؤول عن معالجة المصدر والتأكد من الاقتباس وبناء جلسة الدراسة، ولا يعتمد على تفاصيل الشبكة الخاصة بالمزود. Whisper مسؤول عن التفريغ بصورة مستقلة. لا يوجد احتياج لمزود embeddings في هذا الإصدار لأن كل سؤال وملخص مرتبطان مباشرة بالجزء الأصلي الكامل.
+Select an installed Ollama model from the interface. If you use a different server address, start that Ollama instance before launching the app.
 
-الخادم يستمع على loopback. عنوان Ollama الافتراضي محلي، والملفات الخام والتسجيلات المؤقتة تزال بعد المعالجة. لا تُرسل الكاميرا أو بصمات الوجه إلى الخادم. إذا عيّنت بنفسك خادما خارج جهازك فسيستقبل النص المستخدم للتوليد. لا تستخدم روابط فيديو تحتاج تسجيل الدخول أو ملفات PDF حساسة مع مزود خارجي.
+Text generation is isolated in `provider.py`, through the `models()` and `complete(messages, schema, model)` interfaces. To add a future provider, implement these interfaces and return an instance from `get_provider()`. The `complete` method must return a JSON object matching the requested schema.
 
-## الحدود الحالية
+The `app.py` module handles source processing, quotation verification, and study-session generation, independently of the provider's network implementation. Whisper handles transcription separately. Each summary and question is linked directly to its original source section, so this version requires no embedding provider.
 
-ملفات PDF المصورة تحتاج OCR مسبقا. الفيديو يُعالج بواسطة الصوت؛ المحتوى المرئي الصامت لا يُحلل. تفريغ الكلام وجودة الملخص والأسئلة تعتمد على دقة النموذج والمصدر؛ يمكن مراجعة الدليل والنص الأصلي. تنزيل فيديوهات المواقع الخارجية يعتمد على إتاحة رابط المصدر ودعم yt-dlp.
+## Privacy and local processing
 
-## مصادر المكونات
+The server listens on loopback, and the default Ollama endpoint is local. Raw media files and temporary recordings are removed after processing. Camera images and face descriptors stay inside the browser.
 
-- study-rag-local: نمط استخراج PDF حسب الصفحة وربط النص بالدليل ونظام Ollama المحلي.
-- audio-summarizer: وحدتا تنزيل الروابط وWhisper (`downloader.py`, `transcriber.py`).
-- AI Product Feedback / انطباع: مكتبة face-api المحلية ونماذج الكشف والتعبيرات، مع تصميم جلسة اختيارية خاصة بالدراسة. ترخيص المكتبة مضمن في static/LICENSE-face-api.txt.
+If you explicitly configure an external generation provider, that server receives the text used for generation. Use local processing for sensitive PDFs and media, and avoid links that require account login.
 
-لروابط YouTube يلزم Node.js (نسخة حديثة مثل 24) أو Deno لحل تحديات JavaScript. يستخدم yt-dlp حزمة EJS، المثبتة مع التبعيات، مع إمكانية تنزيل مكوناتها الرسمية عند الحاجة. في حال عدم توفر Node.js على Windows، ثبّته من https://nodejs.org/ أو Deno من https://deno.com/ ثم أعد تشغيل التطبيق.
+## Current limitations
 
+- Scanned PDFs require OCR beforehand.
+- Video is processed through its audio track, so silent visual content is outside the current analysis.
+- Transcription, summaries, and questions depend on the selected models and source quality. Original evidence and source text remain available for review.
+- External video downloads depend on source availability and yt-dlp support.
 
- 
-## متابعة المعالجة والإلغاء
-- تعرض الواجهة مرحلة تنزيل الصوت، وتفريغ التسجيل بتوقيت الجزء المعالج والمدّة، أو قراءة صفحات PDF، ثم عدد الأقسام التي تجري محاولة إنشائها.
-- زر «إلغاء المعالجة» يوقف عامل استخراج الوسائط المعزول ويحذف مجلد المهمة المؤقت. أثناء توليد الأقسام يتوقف عامل طلب القسم الحالي، ويوقف التطبيق أيضًا طلب الأقسام التالية. يظل Ollama نفسه يعمل على الجهاز.
-- لا يمكن بدء عمليتي استخراج متزامنتين. إذا حاولت معالجة رابط YouTube نفسه بصيغة رابط مختلفة، يعيد الخادم معرّف المهمة النشطة نفسها.
-- عند عدم إمكان استخراج حدود الفقرات من PDF بوضوح، يعرض التطبيق رقم الصفحة فقط. التوقيتات محسوبة من أجزاء التفريغ الفعلية وليست تقديرات ينشئها نموذج التوليد.
+## Component origins
 
- 
-## المراجعة التفاعلية ومظهر الواجهة
-- الوضع الداكن هو المظهر الافتراضي، ويمكن تبديله من زر Light mode / Dark mode. اختيار المظهر محفوظ على المتصفح محليًا.
-- عناوين الواجهة بالإنجليزية، بينما عنوان القسم والملخص والسؤال والإجابة تستخدم العربية أو الإنجليزية بحسب لغة المصدر.
-- يمكن الاختيار بين Text Answer وMultiple Choice لكل سؤال. الإجابة النصية المطابقة تمامًا تحصل على تقييم فوري؛ الإجابات الأخرى ترسل إلى Ollama لتقييم تقديري من صفر إلى مئة. يظهر النص الأصلي والإجابة النموذجية بلا شرح مطول.
-- الاختيار من متعدد يعدّ اختياراته عند الطلب مرة واحدة، ثم يصحح الاختيار مباشرة داخل المتصفح. لا يتطلب إنشاء الاختيارات للقسم الذي تراجعه بالنص.
- 
-## التعامل مع النص المستخرج غير المنتظم
-- يحتفظ التطبيق باقتباس حرفي من المصدر حتى إذا تغيّر تنسيق الاقتباس في رد النموذج. وإذا لم يُطابق نص الاقتباس، يستخدم مقطع المصدر المشار إليه أو نطاق القسم الفعلي ويعرضه كمرجع أوسع.
-- إذا لم ينتج النموذج سؤالاً وإجابة صالحين يبقى الملخص متاحًا، ويمكن إعادة إنشاء السؤال فقط.
-- الصفحات ذات النص القليل جدًا تعرض المقتطف الأصلي ورسالة واضحة؛ هذا الإصدار يستخرج نص PDF المضمن، ولا يُجري OCR للصور الممسوحة ضوئيًا.
-- يمكن إعادة محاولة الأقسام المتبقية دفعة واحدة مع الحفاظ على الأقسام المنشأة.
-
-تحت معاينة الكاميرا يظهر وصف التعبير المرئي الحالي (مثل ابتسامة أو عبوس أو تعبير محايد). عند عدم وضوح الوجه أو وجود عدة وجوه تظهر حالة مناسبة، ويستمر تشغيل تحليل الكاميرا داخل المتصفح فقط.
-
-تستخدم طلبات التوليد القصيرة بث Ollama المباشر وحدًا أقصى لطول النتيجة. إذا تعطل النموذج أو تجاوز مهلة الرد، يتوقف إنشاء الأقسام الأخرى بدل استمرار محاولات طويلة متتابعة. يعتمد حساب الوقت المتبقي على الأقسام التي اكتمل فيها السؤال فعلا.
+- **study-rag-local**: page-based PDF extraction, source-linked evidence, and local Ollama integration.
+- **audio-summarizer**: URL downloader and Whisper transcription modules (`downloader.py`, `transcriber.py`).
+- **AI Product Feedback / Intibaa**: local face-api.js library and face detection and expression models, adapted for an optional study session. The library license is included in `static/LICENSE-face-api.txt`.
