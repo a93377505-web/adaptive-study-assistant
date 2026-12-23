@@ -81,3 +81,7 @@ If you explicitly configure an external generation provider, that server receive
 - **study-rag-local**: page-based PDF extraction, source-linked evidence, and local Ollama integration.
 - **audio-summarizer**: URL downloader and Whisper transcription modules (`downloader.py`, `transcriber.py`).
 - **AI Product Feedback / Intibaa**: local face-api.js library and face detection and expression models, adapted for an optional study session. The library license is included in `static/LICENSE-face-api.txt`.
+ 
+## License
+
+The original project code and documentation are available under the [MIT License](LICENSE). The bundled third-party face-api.js components retain their own license and attribution in [static/LICENSE-face-api.txt](static/LICENSE-face-api.txt).
